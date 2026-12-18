@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta charset="UTF-8"><title>1 - Dati Personali</title></head>
+<body>
+  <h2>Dati Personali</h2>
+  <form onsubmit="salva(event)">
+    <input id="nome" placeholder="Nome" required><br><br>
+    <input id="cognome" placeholder="Cognome" required><br><br>
+    <input id="eta" type="number" placeholder="Età" required><br><br>
+    <select id="sesso">
+      <option value="M">M</option>
+      <option value="F">F</option>
+      <option value="Altro">Altro</option>
+    </select><br><br>
+    <button type="submit">Avanti</button>
+  </form>
+
+  <script>
+    function salva(e) {
+      e.preventDefault();
+      const dati = {
+        nome: document.getElementById('nome').value,
+        cognome: document.getElementById('cognome').value,
+        eta: document.getElementById('eta').value,
+        sesso: document.getElementById('sesso').value
+      };
+      localStorage.setItem('personali', JSON.stringify(dati));
+      window.location.href = 'pagina2.html';
+    }
+  </script>
+</body>
+</html>
