@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta charset="UTF-8"><title>4 - Riepilogo</title></head>
+<body>
+  <h2>Riepilogo Dati</h2>
+  <div id="output"></div>
+  <br>
+  <button onclick="localStorage.clear(); window.location.href='pagina1.html';">Ricomincia</button>
+
+  <script>
+    const p = JSON.parse(localStorage.getItem('personali')) || {};
+    const s = JSON.parse(localStorage.getItem('spedizione')) || {};
+    const f = JSON.parse(localStorage.getItem('fatturazione')) || {};
+
+    document.getElementById('output').innerHTML = `
+      <h3>Dati Personali</h3>
+      <p>${p.nome} ${p.cognome} | Età: ${p.eta} | Sesso: ${p.sesso}</p>
+      <h3>Spedizione</h3>
+      <p>${s.indirizzo}, ${s.citta} (${s.nazione})</p>
+      <h3>Fatturazione</h3>
+      <p>${f.indirizzo}, ${f.citta} (${f.nazione}) | CF: ${f.cf}</p>
+    `;
+  </script>
+</body>
+</html>
