@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta charset="UTF-8"><title>3 - Fatturazione</title></head>
+<body>
+  <h2>Dati di Fatturazione</h2>
+  <form onsubmit="salva(event)">
+    <input id="indirizzo" placeholder="Indirizzo" required><br><br>
+    <input id="citta" placeholder="Città" required><br><br>
+    <input id="nazione" placeholder="Nazione" required><br><br>
+    <input id="cf" placeholder="Codice Fiscale" required><br><br>
+    <button type="submit">Riepilogo</button>
+  </form>
+
+  <script>
+    function salva(e) {
+      e.preventDefault();
+      const dati = {
+        indirizzo: document.getElementById('indirizzo').value,
+        citta: document.getElementById('citta').value,
+        nazione: document.getElementById('nazione').value,
+        cf: document.getElementById('cf').value
+      };
+      localStorage.setItem('fatturazione', JSON.stringify(dati));
+      window.location.href = 'pagina4.html';
+    }
+  </script>
+</body>
+</html>
