@@ -6,7 +6,15 @@
   <form onsubmit="salva(event)">
     <input id="indirizzo" placeholder="Indirizzo" required><br><br>
     <input id="citta" placeholder="Città" required><br><br>
-    <input id="nazione" placeholder="Nazione" required><br><br>
+    <select id="nazione" required>
+  <option value="">Seleziona una nazione...</option>
+  <option value="Italia">Italia</option>
+  <option value="Francia">Francia</option>
+  <option value="Germania">Germania</option>
+  <option value="Spagna">Spagna</option>
+  <option value="Regno Unito">Regno Unito</option>
+  <option value="Stati Uniti">Stati Uniti</option>
+</select>
     <input id="cf" placeholder="Codice Fiscale" required><br><br>
     <button type="submit">Riepilogo</button>
   </form>
